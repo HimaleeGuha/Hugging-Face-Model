@@ -1,0 +1,196 @@
+============================================================
+   AI MODEL HUB - SETUP & RUN GUIDE (Step by Step)
+============================================================
+
+PREREQUISITES
+------------------------------------------------------------
+1. Node.js (version 18 or higher)
+   - Download from: https://nodejs.org/
+   - After installing, verify by opening terminal/cmd:
+     node --version
+     npm --version
+
+2. Hugging Face Account & API Token
+   - Go to: https://huggingface.co/join
+   - Create a free account
+   - Go to: https://huggingface.co/settings/tokens
+   - Click "Create new token"
+   - Give it a name (e.g. "ai-model-hub")
+   - Select "Read" permission
+   - Click "Create token"
+   - Copy the token (starts with "hf_...")
+
+
+STEP-BY-STEP SETUP
+------------------------------------------------------------
+
+STEP 1: Download / Clone the project
+   - If from GitHub:
+     git clone <repository-url>
+   - If from a ZIP file:
+     Extract the ZIP to a folder on your computer
+
+STEP 2: Open terminal and navigate to the project folder
+   cd path/to/ai-model-hub
+
+STEP 3: Install all dependencies (root + client + server)
+   npm run install:all
+
+   This single command installs everything needed.
+   Wait for it to finish (may take 1-2 minutes).
+
+STEP 4: Create the environment file
+   - Copy the example file:
+     On Windows (CMD):   copy .env.example .env
+     On Windows (PowerShell): Copy-Item .env.example .env
+     On Mac/Linux:        cp .env.example .env
+
+STEP 5: Add your Hugging Face token
+   - Open the .env file in any text editor
+   - Replace the placeholder with your actual token:
+
+     HF_API_TOKEN=hf_your_actual_token_here
+
+   - Save the file
+
+STEP 6: Start the application
+   npm run dev
+
+   You should see output like:
+     [0] Server running on port 5000
+     [1] VITE ready in ... ms
+     [1] Local: http://localhost:3000/
+
+STEP 7: Open in browser
+   Go to: http://localhost:3000
+
+   That's it! The app is running.
+
+
+USING THE APP
+------------------------------------------------------------
+- Dashboard:    http://localhost:3000/
+  Browse all models grouped by category
+
+- Models List:  http://localhost:3000/models
+  Search and filter models
+
+- Model Detail: Click any model card to see details and run inference
+
+- Playground:   http://localhost:3000/playground
+  Select a text model and chat with it
+
+- Try clicking an example prompt on any model page,
+  then click "Run Inference" to see the AI respond
+
+
+AVAILABLE MODELS
+------------------------------------------------------------
+Text Models (Chat):
+  - Llama 3.1 8B Instruct (Meta)
+  - Qwen 2.5 72B Instruct (Alibaba)
+  - DeepSeek R1 Distill 32B (DeepSeek)
+
+Text Models (Summarization):
+  - BART Large CNN (Facebook)
+
+Image Models (Text-to-Image):
+  - Stable Diffusion XL (Stability AI)
+  - FLUX.1 Schnell (Black Forest Labs)
+
+Audio Models (Speech Recognition):
+  - Whisper Large V3 (OpenAI)
+  Upload an audio file and get a transcription.
+
+
+STOPPING THE APP
+------------------------------------------------------------
+Press Ctrl + C in the terminal where it is running.
+
+
+BUILDING FOR PRODUCTION
+------------------------------------------------------------
+To create a production build of the frontend:
+   npm run build
+
+To start only the backend server (production):
+   npm start
+
+
+TROUBLESHOOTING
+------------------------------------------------------------
+Problem: "npm run install:all" fails
+  -> Make sure Node.js 18+ is installed: node --version
+  -> Try deleting node_modules folders and retry:
+     On Windows: rmdir /s /q node_modules client\node_modules server\node_modules
+     On Mac/Linux: rm -rf node_modules client/node_modules server/node_modules
+     Then run: npm run install:all
+
+Problem: "Server configuration error" when running inference
+  -> Your .env file is missing or the token is not set
+  -> Make sure .env exists in the root folder (not inside client or server)
+  -> Make sure it contains: HF_API_TOKEN=hf_your_token_here
+
+Problem: Port 5000 or 3000 already in use
+  -> Another app is using that port
+  -> Close the other app, or change the port:
+     In .env add: PORT=5001
+     In client/vite.config.js change the proxy target to match
+
+Problem: Inference returns an error for a specific model
+  -> Some models may be temporarily unavailable on Hugging Face
+  -> Try a different model
+  -> Check your token has not expired at https://huggingface.co/settings/tokens
+
+Problem: "npm run dev" shows concurrently not found
+  -> Run: npm install
+  -> Then retry: npm run dev
+
+
+PROJECT STRUCTURE
+------------------------------------------------------------
+ai-model-hub/
+  client/               React frontend (Vite + Tailwind CSS)
+    src/
+      components/       Reusable UI components
+        ErrorMessage.jsx
+        FilterPanel.jsx
+        Footer.jsx
+        Header.jsx
+        Layout.jsx
+        LoadingIndicator.jsx
+        ModelCard.jsx
+        SearchBar.jsx
+      pages/            Route pages (Dashboard, Models, Playground, etc.)
+        DashboardPage.jsx
+        DocsPage.jsx
+        ModelDetailPage.jsx
+        ModelsListPage.jsx
+        NotFoundPage.jsx
+        PlaygroundPage.jsx
+      App.jsx           Router configuration
+      main.jsx          Entry point
+      index.css         Global styles (Tailwind imports)
+    index.html          HTML template
+    package.json        Frontend dependencies
+    vite.config.js      Vite config with API proxy
+    tailwind.config.js  Tailwind CSS config
+    postcss.config.js   PostCSS config for Tailwind
+
+  server/               Express.js backend
+    data/
+      models.json       Model catalog (7 models)
+    server.js           API routes and HF inference logic
+    package.json        Backend dependencies
+
+  huggingface.co/       Reference copy of the original project (not required to run)
+
+  .env.example          Template for environment variables
+  .env                  Your local environment variables (not committed to git)
+  .gitignore            Files excluded from git
+  .kiro/                Kiro IDE specs and configuration
+  package.json          Root scripts (install:all, dev, build)
+  README.md             Project overview
+  SETUP-GUIDE.txt       This file
+
+============================================================
